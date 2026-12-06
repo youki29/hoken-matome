@@ -135,6 +135,15 @@ details.go summary{font-weight:800;cursor:pointer;min-height:32px;display:flex;a
 #exTotal{font-weight:800;margin:12px 0 0;color:var(--sea)}
 .tabs{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.tabs button{white-space:nowrap;flex:none;padding-left:13px;padding-right:13px}
 
+
+#gobar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:2px solid var(--sea);box-shadow:0 -6px 20px light-dark(#12355b22,#0007);max-height:36vh;overflow:auto;padding:0 12px calc(8px + env(safe-area-inset-bottom))}
+#gobar .gh{position:sticky;top:0;background:var(--card);display:flex;align-items:center;justify-content:space-between;padding:8px 0 6px;font-weight:800;font-size:14px}
+#gobar .gh button{font:inherit;font-size:13px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:4px 12px;min-height:32px}
+#gobar .gog{display:grid;grid-template-columns:repeat(3,1fr);gap:3px 8px;font-size:12.5px;line-height:1.45;margin:0}
+#gobar .gog b{display:inline-block;min-width:1.3em;color:var(--ink)}
+#gobar.min{max-height:none;overflow:visible}#gobar.min .gog{display:none}
+body.exm main{padding-bottom:40vh}body.exm.gc main{padding-bottom:64px}
+
 @media(prefers-reduced-motion:reduce){.inner,.prog i{transition:none}}
 </style>
 </head>
@@ -179,7 +188,7 @@ details.go summary{font-weight:800;cursor:pointer;min-height:32px;display:flex;a
 
 
   <section id="v-exam" hidden>
-    <p class="note" style="margin-top:0">R7年度 1年保健 2学期期末考査を、問題の順番どおりに解けます。語群プリントと解答用紙（100点分）に合わせて採点します。</p>
+    <p class="note" style="margin-top:0">R7年度 1年保健 2学期期末考査を、問題の順番どおりに解けます。語群プリントは画面の下にいつも出ています。解答用紙（100点分）に合わせて採点します。</p>
     <div id="ex"></div>
     <p id="exTotal"></p>
   </section>
@@ -254,6 +263,8 @@ function setView(v){
   $('#tab-exam').setAttribute('aria-selected',v==='exam');
   $('#v-exam').hidden=v!=='exam';
   $('#chips').hidden=v==='exam';
+  $('#gobar').hidden=v!=='exam';
+  document.body.classList.toggle('exm',v==='exam');
   if(v==='quiz'&&!qz) quizStart();
   $('#v-list').hidden=v!=='list'; $('#v-card').hidden=v!=='card';
   if(v==='card'&&!deck.length&&pos===0) buildDeck(false);
@@ -398,7 +409,7 @@ const exOpts=()=>'<option value="">選ぶ</option>'+GO.map(([a,b])=>`<option val
 const exScore={};
 function exQ(q,qi,si){
   const nm=`${si}-${qi}`; let h=`<div class="qi"><h3>${qi+1}）${esc(q.head)}</h3>`;
-  if(q.k==='blank') return h+'<p class="count" style="margin:0">上の文章の（　）の中から選びます。語群は一番上の「語群プリント」にあります。</p></div>';
+  if(q.k==='blank') return h+'<p class="count" style="margin:0">上の文章の（　）の中から選びます。語群は画面の下にいつも出ています。</p></div>';
   if(q.k==='match'){
     h+='<ul style="margin:0 0 10px;padding-left:1.2em;font-size:14px;line-height:1.6">'+q.ch.map(([a,b])=>`<li><b>${esc(a)}</b>　${esc(b)}</li>`).join('')+'</ul><ol>';
     h+=q.items.map((t,i)=>`<li data-it="${i}"><span class="tf-n">${i+1}</span> ${esc(t)}　<select class="mt" data-q="${nm}" data-i="${i}"><option value="">選ぶ</option>${q.ch.map(([a])=>`<option>${a}</option>`).join('')}</select></li>`).join('')+'</ol>';
@@ -418,8 +429,15 @@ function exSec(si){
   return `<section class="exs" data-s="${si}"><h2>${esc(s.title)}</h2>${pas}${s.qs.map((q,qi)=>exQ(q,qi,si)).join('')}
   <div class="exb"><button class="btn main" data-act="grade" data-s="${si}">この大問を採点する</button><button class="btn" data-act="reset" data-s="${si}">答えを消す</button></div><div class="res" id="res${si}"></div></section>`;
 }
+function goBar(){
+  let el=$('#gobar'); if(el)return;
+  el=document.createElement('div');el.id='gobar';el.hidden=true;
+  el.innerHTML=`<div class="gh"><span>語群プリント</span><button id="gotg" type="button">小さくする</button></div><div class="gog">${GO.map(([a,b])=>`<span><b>${esc(a)}</b>${esc(b)}</span>`).join('')}</div>`;
+  document.body.appendChild(el);
+  $('#gotg').onclick=()=>{const m=el.classList.toggle('min');document.body.classList.toggle('gc',m);$('#gotg').textContent=m?'大きくする':'小さくする'};
+}
 function exAll(){
-  $('#ex').innerHTML=`<details class="go"><summary>語群プリント（タップで開く）</summary><div class="gog">${GO.map(([a,b])=>`<span><b>${esc(a)}</b> ${esc(b)}</span>`).join('')}</div></details>`+EXAM.map((_,i)=>exSec(i)).join('');
+  $('#ex').innerHTML=EXAM.map((_,i)=>exSec(i)).join('');
   exTotal();
 }
 function exTotal(){
@@ -472,7 +490,7 @@ $('#ex').onclick=e=>{
   if(b.dataset.act==='grade')exGrade(si);
   else{delete exScore[si];const root=document.querySelector(`.exs[data-s="${si}"]`);root.outerHTML=exSec(si);exTotal()}
 };
-exAll();
+goBar();exAll();
 chips();renderList();buildDeck(false);
 }
 </script>
