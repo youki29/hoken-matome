@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>【1年2学期期末テスト範囲】保健 過去問 一問一答・暗記カード・テスト</title>
+<title>【1年2学期期末テスト範囲】保健 過去問 一問一答・暗記カード・テスト・過去問</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -103,18 +103,51 @@ background:var(--card);border:1px solid var(--line);box-shadow:0 10px 30px light
 .miss b{display:block;font-size:15px;color:var(--acc);margin-top:4px}
 .qbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
 
+
+.exs{margin:16px 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.exs h2{font-size:18px;margin:0 0 10px}
+.pas{line-height:2.2;font-size:15.5px;margin:0 0 10px}
+.bn{font-size:12px;color:var(--sub);margin-left:2px}
+select.bl,select.mt{font:inherit;font-size:14px;color-scheme:light dark;max-width:100%;padding:4px 2px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+select.bl{max-width:8.6em}
+select.ok,input.ok{border-color:var(--ok)!important;background:light-dark(#e6f6ec,#12301f)!important}
+select.ng,input.ng{border-color:var(--acc)!important;background:light-dark(#fdeaea,#3a1818)!important}
+.cor{display:inline-block;color:var(--acc);font-size:13px;font-weight:700;margin:0 4px;line-height:1.5}
+.qi{margin:18px 0 0;padding-top:14px;border-top:1px dashed var(--line)}
+.qi h3{font-size:15px;line-height:1.65;margin:0 0 8px;font-weight:700}
+.qi ol{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.qi li{line-height:1.6;font-size:15px}
+.qi li.mk{padding:8px 10px;border-radius:10px;border:1.5px solid transparent}
+.qi li.mk.ok{border-color:var(--ok)}.qi li.mk.ng{border-color:var(--acc)}
+.sg{display:inline-flex;gap:6px;margin-right:8px;vertical-align:middle}
+.sg label{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:40px;border:1.5px solid var(--line);border-radius:10px;font-weight:800;cursor:pointer}
+.sg input{position:absolute;opacity:0;pointer-events:none}
+.sg label:has(input:checked){background:var(--sea);border-color:var(--sea);color:#fff}
+.ci{display:flex;gap:8px;align-items:flex-start}.ci input{width:22px;height:22px;margin-top:3px;flex:none}
+.tf-n{font-weight:800;margin-right:4px}
+input.tx{font:inherit;padding:9px 11px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:min(100%,16em)}
+.exb{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.res{font-weight:800;font-size:18px;margin-top:12px}
+details.go{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+details.go summary{font-weight:800;cursor:pointer;min-height:32px;display:flex;align-items:center}
+.gog{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 10px;margin-top:8px;font-size:14px}
+.gog b{display:inline-block;min-width:1.4em;color:var(--sea)}
+#exTotal{font-weight:800;margin:12px 0 0;color:var(--sea)}
+.tabs{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.tabs button{white-space:nowrap;flex:none;padding-left:13px;padding-right:13px}
+
 @media(prefers-reduced-motion:reduce){.inner,.prog i{transition:none}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="var(--mjp)"/><rect width="4" height="8" fill="var(--mru)"/></pattern></defs></svg>
 <header>
-  <h1>保健 一問一答・暗記カード・テスト</h1>
+  <h1>保健 一問一答・暗記カード・テスト・過去問</h1>
   <p class="lead">R7年度 1年保健 2学期期末考査の過去問から。喫煙、飲酒、薬物乱用、感染症、性感染症・エイズ、精神疾患。</p>
   <div class="tabs" role="tablist">
     <button role="tab" id="tab-list" aria-selected="true">一問一答</button>
     <button role="tab" id="tab-card" aria-selected="false">暗記カード</button>
     <button role="tab" id="tab-quiz" aria-selected="false">解く</button>
+    <button role="tab" id="tab-exam" aria-selected="false">過去問</button>
   </div>
 </header>
 <main>
@@ -142,6 +175,13 @@ background:var(--card);border:1px solid var(--line);box-shadow:0 10px 30px light
 
   <section id="v-quiz" hidden>
     <div id="qz"></div>
+  </section>
+
+
+  <section id="v-exam" hidden>
+    <p class="note" style="margin-top:0">R7年度 1年保健 2学期期末考査を、問題の順番どおりに解けます。語群プリントと解答用紙（100点分）に合わせて採点します。</p>
+    <div id="ex"></div>
+    <p id="exTotal"></p>
   </section>
 
   <p class="note">※答えは解答用紙のとおりです。「間違い」の理由はこのページで補ったものです。覚えた印はこの端末に保存されます。</p>
@@ -211,6 +251,9 @@ function setView(v){
   $('#tab-card').setAttribute('aria-selected',v==='card');
   $('#tab-quiz').setAttribute('aria-selected',v==='quiz');
   $('#v-quiz').hidden=v!=='quiz';
+  $('#tab-exam').setAttribute('aria-selected',v==='exam');
+  $('#v-exam').hidden=v!=='exam';
+  $('#chips').hidden=v==='exam';
   if(v==='quiz'&&!qz) quizStart();
   $('#v-list').hidden=v!=='list'; $('#v-card').hidden=v!=='card';
   if(v==='card'&&!deck.length&&pos===0) buildDeck(false);
@@ -225,6 +268,7 @@ $('#c-reset').onclick=()=>{pool().forEach(d=>known.delete(d.id));save();buildDec
 $('#tab-list').onclick=()=>setView('list');
 $('#tab-card').onclick=()=>setView('card');
 $('#tab-quiz').onclick=()=>setView('quiz');
+$('#tab-exam').onclick=()=>setView('exam');
 document.addEventListener('keydown',e=>{
   if($('#v-card').hidden)return;
   if(e.key==='ArrowRight'){pos=Math.min(pos+1,deck.length);renderCard()}
@@ -304,6 +348,131 @@ $('#qz').onclick=e=>{
   const n=+b.dataset.n, p=shuffle(pool());
   quizRun(n?p.slice(0,n):p);
 };
+
+const GO=[['0','腟分泌液'],['1','公助'],['2','認知症'],['3','脳'],['4','身体'],['5','野生'],['6','自覚症状'],['7','抑制'],['8','加熱式'],['9','トラウマ'],['A','自助'],['B','心理'],['C','温暖'],['D','嗜癖'],['E','突然変異'],['F','自尊'],['G','生物'],['H','不安'],['I','免疫'],['J','粘膜'],['あ','治安'],['い','予防接種'],['う','肌'],['え','潜伏'],['お','運動'],['か','延髄'],['き','ホルモン'],['く','電子'],['け','孤立'],['こ','医薬品'],['a','精液'],['b','不顕性'],['c','虚栄心'],['d','カウンセリング'],['e','薬剤耐性'],['f','不妊症'],['g','前頭葉'],['h','風邪'],['i','気道'],['j','睡眠'],['ア','ストレス'],['イ','HIV'],['ウ','10'],['エ','75'],['オ','5'],['カ','20'],['キ','30'],['ク','50'],['ケ','40'],['コ','1']];
+const GW=Object.fromEntries(GO);
+const B1='文中の（{a}）〜（{b}）に適切な語句を語群から記号で選び文章を完成させなさい。同じ記号を何度使用してもよい。';
+const bh=n=>B1.replace('{a}','1').replace('{b}',n);
+const AE=[['ア','COPD'],['イ','発がん作用'],['ウ','喫煙の習慣化'],['エ','血液が運ぶ酸素の量減少']];
+const AD=[['ア','幻覚や妄想があらわれる。全身けいれんを起こすほか、死にいたる場合がある'],['イ','知覚を変化させ、パニックを引き起こすこともある。乱用を続けると、学習障害、記憶障害などを起こす'],['ウ','知覚を変化させる。大量に摂取すると体温が急激にあがり、死にいたる'],['エ','幻覚や妄想があらわれ、精神や行動に異変を起こす中毒性精神病になりやすい。使用をやめても何かの刺激により再び幻覚や妄想などが起こる（フラッシュバック）']];
+const EXAM=[
+{title:'【1】喫煙と健康',pas:'●たばこの煙には多くの有害物質が含まれるため、喫煙は心身の健康に様々な悪影響を及ぼします。たとえば、{1}時に息切れする、{2}の老化を早めるという影響は、吸い始めて間もなくあらわれます。さらに喫煙を続けると、がんや心臓病、COPDなどの生活習慣病を発症しやすくなります。\n●喫煙の開始には、好奇心や低い{3}感情など個人的な要因が関係しています。また、家族、友人などの喫煙や身近な人からの勧めという周囲の影響、マスメディアによる宣伝・広告、喫煙場面の放映など社会的な要因も喫煙開始の一因と考えられています。\n●{4}たばこは、たばこ葉を燃焼させずに電気的に加熱して発生するニコチンを吸入するたばこ製品です。また、{5}たばこは、香料などを含んだ液体を電気的に加熱して、蒸気を吸入するものです。',
+ qs:[{k:'blank',head:bh(5),ans:['お','う','F','8','く']},
+ {k:'match',head:'以下のたばこの煙に含まれる有害物質の「作用」や「体への悪影響」をア〜エからそれぞれ一つ選び、記号で答えなさい。',items:['タール','一酸化炭素','シアン化物','ニコチン'],ch:AE,ans:['イ','エ','ア','ウ']},
+ {k:'tf',head:'日本のたばこ問題への取り組みについて1〜5の文章で正しいものは1、間違っているものは2と答えなさい。',items:['健康増進法は、非喫煙者やとくに健康影響が大きい子どもや患者の健康を守るために役立っています','小学校から喫煙の害に関して学習する機会があり、正しい知識の普及と健全な価値観の育成をしている','東京都では、東京都受動喫煙防止条例を定め、従業員のいる飲食店は例外なく屋内禁煙を義務づけているが喫煙専用室の設置は可能としている','日本の対策は、広告への規制や公共の場での禁煙対策が不十分であるが、新しいタイプのたばこへの対策は十分である','たばこをやめられない状態を依存と病気とみなし、医療保険で治療をうけられる'],ans:[1,1,1,2,1]},
+ {k:'text',head:'WHOで採択された条約で、「たばこパッケージへの警告表示の強化や広告の規制、自動販売機で20歳未満がたばこを買えないしくみをつくる」などを求めている条約は何というか答えなさい。',f:[{acc:['たばこ規制枠組み条約','たばこ規制枠組条約','タバコ規制枠組み条約','タバコ規制枠組条約'],show:'たばこ規制枠組み条約'}]},
+ {k:'multi',head:'受動喫煙被害の説明として正しいものをすべて選べ（完答）。',items:['夫が喫煙者である妻と非喫煙者の妻との死亡率にはそれほど差がない','妊婦や乳幼児への被害には乳幼児突然死症候群がある','子供への被害には喘息がある'],ans:[2,3]}]},
+{title:'【2】飲酒と健康',pas:'●アルコールには、脳の働きを{1}する作用があります。「イッキ飲み」にともなう急性アルコール中毒では、生命の維持にかかわる脳の{2}まで麻痺が広がり、呼吸が止まったり、吐いたものが{3}に詰まったりして死亡する危険がある。',
+ qs:[{k:'blank',head:bh(3),ans:['7','か','i']},
+ {k:'text',head:'妊婦の飲酒によって引き起こされる胎児に低体重や脳の障害などを引き起こす可能性がある。このことを何症候群というか答えなさい。',f:[{acc:['胎児性アルコール','胎児性アルコール症候群'],show:'胎児性アルコール（症候群）',suf:'症候群'}]},
+ {k:'text',head:'アルコールが長期間にわたって脳に影響を与え続け、健康問題が起きているにもかかわらず、飲酒のコントロールができなくなった状態のことを何というか答えなさい。',f:[{acc:['アルコール依存症','アルコール依存'],show:'アルコール依存症'}]},
+ {k:'text',head:'アルコールを分解する臓器名を答えなさい。',f:[{acc:['肝臓'],show:'肝臓'}]},
+ {k:'match',head:'以下の国の酒の広告への対策方法をア〜エからそれぞれ一つ選び、記号で答えなさい。',items:['日本','カナダ','イギリス','フランス'],ch:[['ア','テレビや映画での広告禁止。酒造業者がスポーツやコンサートなどのスポンサーになることを禁止'],['イ','未成年者を広告のモデルに使用しない、未成年者を引き付けるような広告の禁止'],['ウ','午前5時から午後6時はテレビ広告をしない。20歳未満の者を広告のモデルに使用しない、20歳未満の者を対象としたキャンペーンをおこなわない'],['エ','18歳未満向けのメディアでの広告の禁止。25歳未満を広告のモデルに使用しない']],ans:['ウ','イ','エ','ア']}]},
+{title:'【3】薬物乱用と健康',pas:'●薬物乱用とは、違法薬物の使用や{1}を本来の目的から外れて使用することです。薬物は、{2}に直接働きかけて一時的に強い快感をもたらしますが、本来の自分を失わせる危険性も高くなります。\n●薬物の購入資金は、暴力団などの犯罪組織の維持や拡大のための資金になります。それは、犯罪の増加や{3}の悪化をもたらし、社会に大きな不利益を及ぼします。\n●薬物乱用を経験した人には再使用のリスクがあります。それを防ぐためには、医療機関での治療だけでなく、互いに励ましあうような{4}グループやリハビリ施設による活動や、経験者を{5}させない社会づくりが必要です。',
+ qs:[{k:'blank',head:bh(5),ans:['こ','3','あ','A','け']},
+ {k:'tf',head:'薬物乱用について1〜6の文章で正しいものは1、間違っているものは2と答えなさい。',items:['ヘロインは覚醒剤取締法で取り締まられる薬物の一種である','日本の薬物の多くは、国内で製造されている','薬物は1回の乱用で呼吸困難やけいれんを引き起こし、死ぬこともある','大麻は「野菜」と呼ばれて売買されることがある','薬物乱用は、自殺の危険性も高くなる','法律の整備や取り締まりにより、インターネットやSNSを使用して薬物を入手することは難しくなった'],ans:[2,2,1,1,1,2]},
+ {k:'match',head:'以下の乱用薬物について、健康への影響にあてはまる説明をア〜エから選び、記号で答えなさい。',items:['大麻','MDMA','覚醒剤'],ch:AD,ans:['イ','ウ','エ']},
+ {k:'multi',head:'危険ドラッグについて正しい説明のものを選びなさい（完答）。',items:['すでに規制されている麻薬や覚醒剤の化学構造と同じものを使用した物質','かつては「合法ドラッグ」や「脱法ハーブ」などと呼ばれていた','俗称でエクスタシー、スノウなどと呼ばれている'],ab:['ア','イ','ウ'],ans:[2]}]},
+{title:'【4】精神疾患の特徴・精神疾患の予防・精神疾患からの回復',pas:'●知的機能、情意機能、社会性などの精神機能は、{1}の働きが基盤となり形成されています。精神疾患はこれらの精神機能が損なわれる一連の疾患で、学習や就労、対人関係などの日常生活にも支障をきたすことがあります。\n●精神疾患の発病には生物的な要因に加えて、個人のものごとのとらえ方や考え方の特徴といった{2}的要因、過労の結果としての{3}不足や身体疾患などの身体的要因も関係しています。また、人間関係のトラブルによる{4}や環境の変化といった社会的要因も複雑に絡んでいます。\n●精神疾患は、誰でも発病する可能性があります。およそ{5}人に1人以上が生涯に1回は何らかの精神疾患を経験します。若年で発病しやすいことが特徴で、成人で精神疾患にかかった人のうち約{6}％は14歳までに、約{7}％は24歳までに発病しています。\n●人間は不利益が大きいにもかかわらず、しばしば薬物やギャンブルをやめられなくなります。これを{8}といい、その背景には脳の回路の機能不全があります。\n●身体と精神の健康状態は互いに強く影響しあっているので、身体的コンディションの調整も精神機能の回復には欠かせません。身体的コンディションの調整は、月経周期や{9}バランスの調節などを行います。\n●現代における精神保健の課題は、ひきこもり、いじめや虐待による心的{10}、加齢にともなう{11}や被災後の精神症状など多様性を増しています。',
+ qs:[{k:'blank',head:bh(11),ans:['3','B','j','ア','オ','ク','エ','D','き','9','2']},
+ {k:'tf',head:'精神疾患について正しいものには1で、間違っているものには2で答えなさい。',items:['アルコール依存やニコチン依存は、行動依存と呼ばれている','ストレスには、日常的ストレスとライフイベントによるストレスの2種類がある','精神疾患の治療は、必ず本人の同意にもとづいて治療が行われている','精神保健福祉センターは各都道府県、政令指定都市に設置され、精神保健福祉全般にわたる電話や面接での相談を受け付けている','現在、重度の精神疾患の治療は、専門病院での入院治療が中心である','日本では、若者の世代の死因の1位が不慮の事故、2位が自殺となっており、若者の自殺が増加傾向にある'],ans:[2,1,2,1,2,2]},
+ {k:'match',head:'以下のおもな精神疾患について、特徴としてあてはまるものをア〜オから選び、記号で答えなさい。',items:['うつ病','統合失調症','強迫性障害','不安症'],ch:[['ア','ばかばかしいことだとわかっていても何度も同じ確認を繰り返してしまい、日常生活にも影響がでる'],['イ','重度になると、将来を悲観し、絶望し、死にたい気持ちや自殺行動が出現する'],['ウ','体重や体形についての認識の障害が特徴'],['エ','おもに思春期・青年期に発症し、幻覚、妄想などの特徴的な症状のほか、意欲やいきいきとした感情が乏しくなる'],['オ','過度に緊張し心配することで、日常生活や仕事に支障が生じる']],ans:['イ','エ','ア','オ']},
+ {k:'text',head:'ギャンブルなどで、脳内に神経伝達物質が放出されると中枢神経が興奮して快感を得られる。この神経伝達物質はなんというか答えなさい。',f:[{acc:['ドーパミン','ドーパミン'],show:'ドーパミン'}]},
+ {k:'text',head:'偏見や差別を別の言葉でなんというか、カタカナで答えなさい。',f:[{acc:['スティグマ','ステイグマ'],show:'スティグマ'}]},
+ {k:'text',head:'行動嗜癖を別の言葉でなんというか、漢字で答えなさい。',f:[{acc:['依存','行動依存','依存症'],show:'依存'}]}]},
+{title:'【5】現代の感染症・感染症の予防',pas:'●感染症には、感染から発病までの{1}期間が短いもの、長いものがあります。感染しても発病しない場合を{2}感染といいます。\n●新たに注目されるようになった感染症は新興感染症と呼ばれています。新興感染症が出現した理由は、ウイルスなどが{3}を起こして毒性や感染力が変化して人間の世界に入ってきたこと、森林伐採などによる環境の激変によって{4}動物の中にのみ存在した感染症が人間にも広まったことなどが考えられます。\n●発生が一時期は減少した後に再び増加したものは再興感染症と呼ばれています。感染機会の減少や{5}率の低下によって、{6}をもたない人が増えたために、再興感染症が流行しやすくなったと考えられています。また、再流行の理由として、治療の過程で医薬品に対して抵抗力を持つ{7}菌が現れたこと、地球が{8}化して、従来、熱帯地方にしか存在しなかった感染症が人口の多い温帯地域に入ってきたことも考えられます。',
+ qs:[{k:'blank',head:bh(8),ans:['え','b','E','5','い','I','e','C']},
+ {k:'multi',head:'新興感染症について、正しいものをすべて選びなさい（完答）。',items:['診断や治療の方法が確立されていないために適切な医療が困難である','O157は大腸菌の一種で加熱が不十分な肉などから検出される','人間がまだ免疫をもっていないために大流行を引き起こす危険性が高い','レジオネラ菌は大腸菌の一種で、加熱が不十分な肉などから検出される'],ans:[1,2,3]},
+ {k:'multi',head:'再興感染症について、間違っているものをすべて選びなさい（完答）。',items:['再興感染症の1つに致死率の高いエボラ出血熱がある','マラリアは亜熱帯・熱帯地域で流行している','感染リスクのある地域に渡航する場合には、予防薬の服薬などが必要である','大流行が起きる危険性はない'],ans:[1,4]},
+ {k:'text',head:'再興感染症の中で、かつては日本の死因の1位を占めるほどであった感染症はなにか、漢字で答えなさい。',f:[{acc:['結核'],show:'結核'}]},
+ {k:'text',head:'デング熱やマラリアが広まる原因となる生物を答えなさい。',f:[{acc:['蚊','か'],show:'蚊'}]},
+ {k:'text',head:'感染症予防の三原則である3つの対策を答えなさい。',f:[{acc:['感染源','感染源対策'],show:'感染源',suf:'対策'},{acc:['感染経路','感染経路対策'],show:'感染経路',suf:'対策'},{acc:['感受性者','感受性者対策'],show:'感受性者',suf:'対策'}]}]},
+{title:'【6】性感染症・エイズとその予防',pas:'●性行為などの性的接触によって感染する病気を[[A 性感染症]]という。性感染症は、感染者の{1}や{2}などに含まれた病原体が性的接触の際に{3}から侵入することによって起こります。また感染しても症状がない場合もあります。たった{4}回の性的接触でも感染することがあります。性感染症の多くは治療を受ければ完治しますが、放置すると{5}の原因になったり、子宮外妊娠を起こしたりするだけでなく、{6}に感染しやすくなります。\n●[[B エイズ]]は、人間の{7}を低下させる{6}を病原体とする性感染症です。エイズを発症するまでには、個人差はありますが数年間は{8}のない潜伏期間が続きます。近年では治療法の進歩によってエイズによる死者は減少していますが、{9}歳〜{10}歳代の{6}感染者の数が多い傾向にあります。',
+ qs:[{k:'blank',head:bh(10),ans:['0','a','J','コ','f','イ','I','6','カ','キ']},
+ {k:'text',head:'文中の下線部A、Bについて答えなさい。　A 性感染症：下記の症状を発症する性感染症を書きなさい。',sub:['A1　男女とも自覚症状がない場合が多い。男性は排尿時に軽い痛みがある。女性は不妊症の原因となる。','A2　経過期間によって異なり、しこりやリンパ節の腫れ、全身の赤い発疹などが出る。妊娠中の場合、胎児に感染することがある。','B　エイズ：エイズの名称を日本語で答えなさい。'],f:[{lab:'A1',acc:['性器クラミジア感染症','性器クラミジア','クラミジア感染症','クラミジア'],show:'性器クラミジア感染症'},{lab:'A2',acc:['梅毒'],show:'梅毒'},{lab:'B',acc:['後天性免疫不全症候群'],show:'後天性免疫不全症候群'}]},
+ {k:'tf',head:'エイズ説明に関して正しい文章は1、間違っているものには2をつけなさい。',items:['エイズの治療薬は、近年1日1錠の服薬で効き目のある薬が開発されている','服薬治療によりウイルス量が検出限界以下に下がれば、その人からウイルスが感染することはない','感染経路は男性の精液、女性の膣分泌液以外にはない','エイズは再興感染症である','エイズに関する相談やウイルス抗体検査を無料かつ匿名で行うことができるのは全国の保健所である','性感染症・エイズの感染経路遮断対策としてもっとも有効なのはコンドームを使用することである'],ans:[1,1,2,2,1,1]},
+ {k:'text',head:'日本で発生した薬害エイズ事件の原因となった医薬品を答えなさい。',f:[{acc:['血液製剤','非加熱血液製剤','非加熱製剤'],show:'血液製剤'}]}]}
+];
+const exNorm=s=>String(s).normalize('NFKC').replace(/[\s・、。．.]/g,'');
+const exOpts=()=>'<option value="">選ぶ</option>'+GO.map(([a,b])=>`<option value="${esc(a)}">${esc(a)}　${esc(b)}</option>`).join('');
+const exScore={};
+function exQ(q,qi,si){
+  const nm=`${si}-${qi}`; let h=`<div class="qi"><h3>${qi+1}）${esc(q.head)}</h3>`;
+  if(q.k==='blank') return h+'<p class="count" style="margin:0">上の文章の（　）の中から選びます。語群は一番上の「語群プリント」にあります。</p></div>';
+  if(q.k==='match'){
+    h+='<ul style="margin:0 0 10px;padding-left:1.2em;font-size:14px;line-height:1.6">'+q.ch.map(([a,b])=>`<li><b>${esc(a)}</b>　${esc(b)}</li>`).join('')+'</ul><ol>';
+    h+=q.items.map((t,i)=>`<li data-it="${i}"><span class="tf-n">${i+1}</span> ${esc(t)}　<select class="mt" data-q="${nm}" data-i="${i}"><option value="">選ぶ</option>${q.ch.map(([a])=>`<option>${a}</option>`).join('')}</select></li>`).join('')+'</ol>';
+  }else if(q.k==='tf'){
+    h+='<ol>'+q.items.map((t,i)=>`<li class="mk" data-it="${i}"><span class="tf-n">${i+1}</span> ${esc(t)}<div style="margin-top:6px"><span class="sg"><label><input type="radio" name="r${nm}-${i}" value="1">1</label><label><input type="radio" name="r${nm}-${i}" value="2">2</label></span><span class="hint count">1＝正しい　2＝間違い</span></div></li>`).join('')+'</ol>';
+  }else if(q.k==='multi'){
+    h+='<ol>'+q.items.map((t,i)=>`<li><label class="ci"><input type="checkbox" data-q="${nm}" value="${i+1}"><span><b>${q.ab?q.ab[i]:i+1}</b>　${esc(t)}</span></label></li>`).join('')+'</ol>';
+  }else if(q.k==='text'){
+    if(q.sub) h+='<ul style="margin:0 0 10px;padding-left:1.2em;font-size:14px;line-height:1.6">'+q.sub.map(t=>`<li>${esc(t)}</li>`).join('')+'</ul>';
+    h+='<ol>'+q.f.map((f,i)=>`<li>${f.lab?`<b>${f.lab}</b>　`:''}<input class="tx" type="text" data-q="${nm}" data-i="${i}" autocomplete="off" placeholder="答えを入力">${f.suf?esc(f.suf):''}</li>`).join('')+'</ol>';
+  }
+  return h+'</div>';
+}
+function exSec(si){
+  const s=EXAM[si];
+  const pas=s.pas.split('\n').map(p=>'<p class="pas">'+esc(p).replace(/\[\[(.*?)\]\]/g,'<u>$1</u>').replace(/\{(\d+)\}/g,(m,n)=>`<span class="bn">（${n}）</span><select class="bl" data-n="${n-1}">${exOpts()}</select>`)+'</p>').join('');
+  return `<section class="exs" data-s="${si}"><h2>${esc(s.title)}</h2>${pas}${s.qs.map((q,qi)=>exQ(q,qi,si)).join('')}
+  <div class="exb"><button class="btn main" data-act="grade" data-s="${si}">この大問を採点する</button><button class="btn" data-act="reset" data-s="${si}">答えを消す</button></div><div class="res" id="res${si}"></div></section>`;
+}
+function exAll(){
+  $('#ex').innerHTML=`<details class="go"><summary>語群プリント（タップで開く）</summary><div class="gog">${GO.map(([a,b])=>`<span><b>${esc(a)}</b> ${esc(b)}</span>`).join('')}</div></details>`+EXAM.map((_,i)=>exSec(i)).join('');
+  exTotal();
+}
+function exTotal(){
+  const k=Object.keys(exScore); if(!k.length){$('#exTotal').textContent='';return}
+  const g=k.reduce((a,i)=>a+exScore[i][0],0), t=k.reduce((a,i)=>a+exScore[i][1],0);
+  $('#exTotal').textContent=`採点した${k.length}大問の合計：${g} / ${t}点（全体は100点）`;
+}
+function exMark(el,ok,msg,after){
+  el.classList.remove('ok','ng'); el.classList.add(ok?'ok':'ng');
+  const host=after||el; let n=host.nextElementSibling;
+  if(n&&n.classList.contains('cor'))n.remove();
+  if(!ok&&msg){const sp=document.createElement('span');sp.className='cor';sp.textContent=msg;host.after(sp)}
+}
+function exGrade(si){
+  const root=document.querySelector(`.exs[data-s="${si}"]`), s=EXAM[si]; let got=0,tot=0;
+  s.qs.forEach((q,qi)=>{
+    const nm=`${si}-${qi}`;
+    if(q.k==='blank'){
+      q.ans.forEach((a,i)=>{tot++;const el=root.querySelector(`select.bl[data-n="${i}"]`);const ok=el.value===a;if(ok)got++;exMark(el,ok,`正解：${a} ${GW[a]}`)});
+    }else if(q.k==='match'){
+      q.ans.forEach((a,i)=>{tot++;const el=root.querySelector(`select.mt[data-q="${nm}"][data-i="${i}"]`);const ok=el.value===a;if(ok)got++;exMark(el,ok,`正解：${a}`)});
+    }else if(q.k==='tf'){
+      q.ans.forEach((a,i)=>{tot++;const li=root.querySelector(`li.mk[data-it="${i}"]`);
+        const li2=[...root.querySelectorAll('li.mk')].filter(x=>x.querySelector(`input[name="r${nm}-${i}"]`))[0];
+        const r=li2.querySelector('input:checked');const ok=r&&+r.value===a;if(ok)got++;
+        li2.classList.remove('ok','ng');li2.classList.add(ok?'ok':'ng');
+        let c=li2.querySelector('.cor');if(c)c.remove();
+        if(!ok){const sp=document.createElement('span');sp.className='cor';sp.textContent=`正解：${a}（${a===1?'正しい':'間違い'}）`;li2.querySelector('.hint').after(sp)}
+        void li});
+    }else if(q.k==='multi'){
+      tot++;const cs=[...root.querySelectorAll(`input[type=checkbox][data-q="${nm}"]`)];
+      const sel=cs.filter(c=>c.checked).map(c=>+c.value).sort().join(','), want=[...q.ans].sort().join(',');
+      const ok=sel===want;if(ok)got++;
+      const box=cs[0].closest('ol');box.classList.remove('ok','ng');
+      cs.forEach(c=>{const lab=c.closest('li');lab.classList.remove('mk','ok','ng');lab.classList.add('mk',q.ans.includes(+c.value)?'ok':'ng');if(!q.ans.includes(+c.value)&&!c.checked)lab.classList.remove('ng');if(!q.ans.includes(+c.value)&&c.checked)lab.classList.add('ng');if(q.ans.includes(+c.value)&&!c.checked)lab.classList.add('ok')});
+      cs.forEach(c=>{const lab=c.closest('li');if(q.ans.includes(+c.value)){lab.classList.remove('ng');lab.classList.add('ok')}else{lab.classList.remove('ok');if(c.checked)lab.classList.add('ng');else lab.classList.remove('mk')}});
+      let c=box.nextElementSibling;if(c&&c.classList.contains('cor'))c.remove();
+      if(!ok){const sp=document.createElement('div');sp.className='cor';sp.textContent='正解：'+q.ans.map(i=>q.ab?q.ab[i-1]:i).join('・');box.after(sp)}
+    }else if(q.k==='text'){
+      q.f.forEach((f,i)=>{tot++;const el=root.querySelector(`input.tx[data-q="${nm}"][data-i="${i}"]`);
+        const ok=f.acc.map(exNorm).includes(exNorm(el.value));if(ok)got++;exMark(el,ok,`正解：${f.show}${f.suf||''}`,el.nextSibling&&el.nextSibling.nodeType===3?null:null)});
+    }
+  });
+  exScore[si]=[got,tot];
+  const r=$(`#res${si}`);r.textContent=`${got} / ${tot}点`;r.scrollIntoView({block:'nearest',behavior:'smooth'});
+  exTotal();
+}
+$('#ex').onclick=e=>{
+  const b=e.target.closest('button[data-act]');if(!b)return;const si=+b.dataset.s;
+  if(b.dataset.act==='grade')exGrade(si);
+  else{delete exScore[si];const root=document.querySelector(`.exs[data-s="${si}"]`);root.outerHTML=exSec(si);exTotal()}
+};
+exAll();
 chips();renderList();buildDeck(false);
 }
 </script>
