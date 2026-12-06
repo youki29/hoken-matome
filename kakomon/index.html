@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>【1年2学期期末テスト範囲】保健 過去問 一問一答・暗記カード</title>
+<title>【1年2学期期末テスト範囲】保健 過去問 一問一答・暗記カード・テスト</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -85,17 +85,36 @@ background:var(--card);border:1px solid var(--line);box-shadow:0 10px 30px light
 .lb,.gt{font-size:24px;font-weight:700}.sm{font-size:20px;font-weight:500}
 .key{font-size:22px;font-weight:900}.key.r{fill:var(--mru)}.key.j{fill:var(--mjp)}.key.u{fill:var(--ink)}
 
+
+.qz{width:100%;max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.qz .c{font-size:12px;color:var(--sub)}
+.qq{font-size:clamp(18px,4.2vw,22px);font-weight:700;line-height:1.55}
+.qq small{display:block;font-size:13px;color:var(--sea);margin-bottom:4px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;padding:14px 16px;min-height:52px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-size:16px;line-height:1.5;color:var(--ink);cursor:pointer}
+.opt.tf{text-align:center;font-weight:800;font-size:18px}
+.opt.right{border-color:var(--ok);background:light-dark(#e6f6ec,#12301f)}
+.opt.bad{border-color:var(--acc);background:light-dark(#fdeaea,#3a1818)}
+.lock .opt{pointer-events:none}
+.fb{font-weight:800;font-size:18px;margin:2px 0}.fb.ok{color:var(--ok)}.fb.ng{color:var(--acc)}
+.ex b{font-size:inherit}.ex{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;line-height:1.55;font-size:15px}
+.miss{list-style:none;padding:0;margin:14px 0 0;text-align:left;display:grid;gap:8px}
+.miss li{background:var(--bg,transparent);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.5}
+.miss b{display:block;font-size:15px;color:var(--acc);margin-top:4px}
+.qbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+
 @media(prefers-reduced-motion:reduce){.inner,.prog i{transition:none}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="var(--mjp)"/><rect width="4" height="8" fill="var(--mru)"/></pattern></defs></svg>
 <header>
-  <h1>保健 一問一答・暗記カード</h1>
+  <h1>保健 一問一答・暗記カード・テスト</h1>
   <p class="lead">R7年度 1年保健 2学期期末考査の過去問から。喫煙、飲酒、薬物乱用、感染症、性感染症・エイズ、精神疾患。</p>
   <div class="tabs" role="tablist">
     <button role="tab" id="tab-list" aria-selected="true">一問一答</button>
     <button role="tab" id="tab-card" aria-selected="false">暗記カード</button>
+    <button role="tab" id="tab-quiz" aria-selected="false">解く</button>
   </div>
 </header>
 <main>
@@ -120,6 +139,11 @@ background:var(--card);border:1px solid var(--line);box-shadow:0 10px 30px light
     <div class="stage" id="stage"></div>
   </section>
 
+
+  <section id="v-quiz" hidden>
+    <div id="qz"></div>
+  </section>
+
   <p class="note">※答えは解答用紙のとおりです。「間違い」の理由はこのページで補ったものです。覚えた印はこの端末に保存されます。</p>
 </main>
 <script>
@@ -131,7 +155,8 @@ const CATS = ['すべて',...new Set(D.map(d=>d.c))];
 const KEY='hoken-anki-r7-2';
 let saved={}; try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const known=new Set(saved.known||[]);
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({known:[...known]}))}catch(e){}};
+const wrong=new Set(saved.wrong||[]);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({known:[...known],wrong:[...wrong]}))}catch(e){}};
 
 let cat='すべて', listOrder=null, showAll=false;
 let deck=[], pos=0, onlyNew=false;
@@ -184,10 +209,13 @@ function renderCard(){
 function setView(v){
   $('#tab-list').setAttribute('aria-selected',v==='list');
   $('#tab-card').setAttribute('aria-selected',v==='card');
+  $('#tab-quiz').setAttribute('aria-selected',v==='quiz');
+  $('#v-quiz').hidden=v!=='quiz';
+  if(v==='quiz'&&!qz) quizStart();
   $('#v-list').hidden=v!=='list'; $('#v-card').hidden=v!=='card';
   if(v==='card'&&!deck.length&&pos===0) buildDeck(false);
 }
-$('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;chips();renderList();buildDeck(false)};
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;chips();renderList();buildDeck(false);qz=null;if(!$('#v-quiz').hidden)quizStart()};
 $('#qa').onclick=e=>{const b=e.target.closest('.a');if(b)b.classList.toggle('hid')};
 $('#l-toggle').onclick=()=>{showAll=!showAll;renderList()};
 $('#l-shuf').onclick=()=>{listOrder=shuffle(D);renderList()};
@@ -196,12 +224,86 @@ $('#c-only').onclick=()=>{onlyNew=!onlyNew;buildDeck(false)};
 $('#c-reset').onclick=()=>{pool().forEach(d=>known.delete(d.id));save();buildDeck(false)};
 $('#tab-list').onclick=()=>setView('list');
 $('#tab-card').onclick=()=>setView('card');
+$('#tab-quiz').onclick=()=>setView('quiz');
 document.addEventListener('keydown',e=>{
   if($('#v-card').hidden)return;
   if(e.key==='ArrowRight'){pos=Math.min(pos+1,deck.length);renderCard()}
   else if(e.key==='ArrowLeft'&&pos){pos--;renderCard()}
   else if(e.key===' '&&$('#flash')){e.preventDefault();$('#flash').classList.toggle('flip')}
 });
+
+const isTF=d=>d.q.startsWith('正しい？');
+const NUMS=['1','2','3','5','10','20','30','40','50','75'];
+const OVR=[['何歳〜何歳代',['10歳〜20歳代','30歳〜40歳代','40歳〜50歳代']],['感染症予防の三原則',['感染源対策・感染経路対策・治療対策','感染経路対策・感受性者対策・隔離対策','感染源対策・予防接種対策・治療対策']]];
+const catOf={}; D.forEach(d=>{if(!(d.a in catOf))catOf[d.a]=d.c});
+function options(d){
+  if(isTF(d)) return [{t:'○　正しい',v:true,tf:1},{t:'×　間違い',v:false,tf:1}];
+  const ov=OVR.find(o=>d.q.includes(o[0]));
+  let ds;
+  if(ov) ds=ov[1];
+  else if(/^\d+$/.test(d.a)) ds=shuffle(NUMS.filter(x=>x!==d.a)).slice(0,3);
+  else{
+    const L=d.a.length;
+    const c=[...new Set(D.filter(x=>!isTF(x)&&x.id!==d.id&&!/^\d+$/.test(x.a)).map(x=>x.a))]
+      .filter(a=>a!==d.a&&!a.includes(d.a)&&!d.a.includes(a));
+    ds=c.map(a=>({a,s:Math.abs(a.length-L)/(L+6)+(catOf[a]===d.c?0:.5)+Math.random()*.45}))
+        .sort((x,y)=>x.s-y.s).slice(0,3).map(x=>x.a);
+  }
+  return shuffle([{t:d.a,v:true},...ds.map(t=>({t,v:false}))]);
+}
+let qz=null;
+function quizStart(){
+  const p=pool(), w=p.filter(d=>wrong.has(d.id));
+  $('#qz').innerHTML=`<div class="done"><b>${p.length}問</b><p>${cat==='すべて'?'全分野':esc(cat)}から出題します。答えを選ぶと、すぐに○×がわかります。</p>
+  <div class="qbtns">${[10,20].filter(n=>n<p.length).map(n=>`<button class="btn main" data-n="${n}">${n}問</button>`).join('')}<button class="btn main" data-n="0">全部（${p.length}問）</button></div>
+  ${w.length?`<div class="qbtns"><button class="btn" data-w="1">前に間違えた問題だけ（${w.length}問）</button></div>`:''}</div>`;
+}
+function quizRun(items){
+  qz={items,i:0,score:0,miss:[]}; quizQ();
+}
+function quizQ(){
+  const el=$('#qz');
+  if(qz.i>=qz.items.length){
+    const n=qz.items.length;
+    el.innerHTML=`<div class="done"><b>${qz.score} / ${n}</b><p>${qz.score===n?'全問正解！':'正答率 '+Math.round(qz.score/n*100)+'％'}</p>
+    ${qz.miss.length?`<ul class="miss">${qz.miss.map(d=>`<li>${esc(d.q)}<b>答え：${esc(d.a)}</b></li>`).join('')}</ul>`:''}
+    <div class="qbtns">${qz.miss.length?'<button class="btn main" id="q-miss">間違えた問題をもう一度</button>':''}<button class="btn" id="q-again">もう一回（順番を変える）</button><button class="btn" id="q-back">出題数を選びなおす</button></div></div>`;
+    if(qz.miss.length) $('#q-miss').onclick=()=>quizRun(shuffle(qz.miss));
+    $('#q-again').onclick=()=>quizRun(shuffle(qz.items));
+    $('#q-back').onclick=quizStart;
+    window.scrollTo({top:0});
+    return;
+  }
+  const d=qz.items[qz.i], tf=isTF(d), opts=options(d);
+  const q=tf?d.q.replace(/^正しい？[\s　]*/,''):d.q;
+  el.innerHTML=`<div class="prog"><i style="width:${qz.i/qz.items.length*100}%"></i></div>
+  <div class="qz" id="qzbox"><div class="c">${qz.i+1} / ${qz.items.length}・${esc(d.c)}</div>
+  <div class="qq">${tf?'<small>次の文は正しい？</small>':''}${esc(q)}</div>
+  <div class="opts">${opts.map((o,k)=>`<button class="opt${o.tf?' tf':''}" data-k="${k}">${esc(o.t)}</button>`).join('')}</div>
+  <div id="fb"></div></div>`;
+  $('#qzbox').onclick=e=>{
+    const b=e.target.closest('.opt'); if(!b||$('#qzbox').classList.contains('lock'))return;
+    $('#qzbox').classList.add('lock');
+    const o=opts[+b.dataset.k], ok=tf?(o.v===d.a.startsWith('正しい')):o.v;
+    if(tf){ // mark the right button
+      opts.forEach((x,k)=>{ if(x.v===d.a.startsWith('正しい')) $('#qzbox').querySelectorAll('.opt')[k].classList.add('right') });
+    }else{
+      opts.forEach((x,k)=>{ if(x.v) $('#qzbox').querySelectorAll('.opt')[k].classList.add('right') });
+    }
+    if(!ok){b.classList.add('bad'); qz.miss.push(d); wrong.add(d.id);} else {qz.score++; wrong.delete(d.id);}
+    save();
+    $('#fb').innerHTML=`<div class="fb ${ok?'ok':'ng'}">${ok?'正解！':'不正解'}</div><div class="ex">答え：<b>${esc(d.a)}</b></div>
+    <div class="qbtns"><button class="btn main" id="q-next">${qz.i+1>=qz.items.length?'結果を見る':'次の問題へ'}</button></div>`;
+    $('#q-next').onclick=()=>{qz.i++;quizQ();window.scrollTo({top:0})};
+    $('#q-next').scrollIntoView({block:'nearest'});
+  };
+}
+$('#qz').onclick=e=>{
+  const b=e.target.closest('button[data-n],button[data-w]'); if(!b)return;
+  if(b.dataset.w) return quizRun(shuffle(pool().filter(d=>wrong.has(d.id))));
+  const n=+b.dataset.n, p=shuffle(pool());
+  quizRun(n?p.slice(0,n):p);
+};
 chips();renderList();buildDeck(false);
 }
 </script>
